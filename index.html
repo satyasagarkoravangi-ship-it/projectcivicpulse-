@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Portal Login</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="public-portal">
+  <a href="#loginMain" class="skip-link" data-i18n="skip_to_main">Skip to main content</a>
+
+  <!-- ==================== LEVEL 1: TOP GOVERNMENT UTILITY BAR ==================== -->
+  <div class="gov-utility-bar no-print">
+    <div class="gov-utility-inner">
+      <div class="gov-utility-left">
+        <span class="gov-service-tag">
+          <span class="gov-tricolor-bar" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span data-i18n="top_service_info">Smart City Civic Grievance &amp; Municipal Services Portal</span>
+        </span>
+        <a href="tel:1800-233-4000" class="gov-helpdesk-link" data-i18n="top_helpdesk">Citizen Helpdesk: 1800-233-4000</a>
+      </div>
+
+      <div class="gov-utility-right">
+        <div class="a11y-controls" role="group" aria-label="Accessibility controls">
+          <button type="button" class="a11y-btn" data-a11y-font="sm" title="Decrease font size">A-</button>
+          <button type="button" class="a11y-btn active" data-a11y-font="md" title="Default font size">A</button>
+          <button type="button" class="a11y-btn" data-a11y-font="lg" title="Increase font size">A+</button>
+          <button type="button" class="a11y-btn" id="a11yContrastBtn" title="Toggle high contrast">Contrast</button>
+          <button type="button" class="a11y-btn" data-theme-toggle title="Toggle Dark / Light Mode">🌙 Dark</button>
+        </div>
+
+        <select id="langSwitcher" class="lang-select" aria-label="Select Language">
+          <option value="en">🌐 English</option>
+          <option value="te">🌐 తెలుగు</option>
+          <option value="hi">🌐 हिन्दी</option>
+          <option value="or">🌐 ଓଡ଼ିଆ</option>
+        </select>
+
+        <span class="gov-datetime" id="liveDateTime" aria-live="off">--</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LEVEL 2: LOGIN HEADER ==================== -->
+  <header class="public-header no-print">
+    <div class="public-nav-bar">
+      <a class="brand-lockup" href="index.html">
+        <div class="brand-logo-box">
+          <img src="assets/logo.svg" alt="CivicPulse Logo" class="brand-logo-img" />
+        </div>
+        <div class="brand-lockup-text">
+          <span class="brand-title">Civic<span>Pulse</span></span>
+          <span class="brand-sub" data-i18n="brand_sub">Smart City Complaint Management System</span>
+        </div>
+      </a>
+
+      <div class="public-auth-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="topUserTabBtn" data-i18n="btn_citizen_login">Citizen Login</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="topAdminTabBtn" data-i18n="btn_admin_login_nav">Admin Login</button>
+        <a href="public.html" class="btn btn-outline btn-sm" data-i18n="nav_public_portal">🌐 Public Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="public-main" id="loginMain" tabindex="-1">
+    <div class="auth-page-wrap">
+      <div class="auth-page-brand">
+        <div class="auth-page-brand-row">
+          <div class="brand-logo-box">
+            <img src="assets/logo.svg" alt="CivicPulse Logo" class="brand-logo-img" />
+          </div>
+          <h1><span style="color:var(--navy);">Civic</span><span style="color:var(--gov-blue);">Pulse</span></h1>
+        </div>
+        <p class="muted" style="margin:0 0 8px;font-size:0.88rem;" data-i18n="brand_sub">Smart City Complaint Management System</p>
+        <span class="eyebrow" style="margin-bottom:0;" data-i18n="auth_gate_banner">Portal access requires Citizen or Admin sign-in.</span>
+      </div>
+
+      <div class="auth-standalone-card" id="authCardContainer">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-tab="user-login" data-i18n="auth_tab_user_login">Citizen Login</button>
+          <button type="button" class="auth-tab" data-auth-tab="admin-login" data-i18n="auth_tab_admin_login">Admin Login</button>
+          <button type="button" class="auth-tab" data-auth-tab="register" data-i18n="auth_tab_register">Register</button>
+        </div>
+
+        <!-- Citizen Login -->
+        <form id="userLoginForm" class="auth-form">
+          <div class="auth-role-pill user-pill-badge">👤 <span data-i18n="role_Citizen">Citizen</span></div>
+          <h2 style="margin-bottom:4px;font-size:1.25rem;" data-i18n="user_login_title">Citizen User Login</h2>
+          <p class="muted" style="font-size:0.85rem;" data-i18n="user_login_sub">Sign in to open your separate Citizen Dashboard (user.html).</p>
+
+          <div class="form-group">
+            <label for="userLoginEmail" data-i18n="lbl_email">Email Address</label>
+            <div class="auth-input-wrap">
+              <svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <input type="email" id="userLoginEmail" required placeholder="e.g. aarav@citizen.city" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="userLoginPassword" data-i18n="lbl_password">Password</label>
+            <div class="auth-input-wrap">
+              <svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <input type="password" id="userLoginPassword" required placeholder="••••••••" />
+              <button type="button" class="auth-pwd-toggle" data-toggle-pwd="userLoginPassword" aria-label="Toggle password visibility">👁️</button>
+            </div>
+            <div class="auth-remember-forgot">
+              <label class="auth-remember"><input type="checkbox" id="userRememberMe" checked /><span>Remember me</span></label>
+              <button type="button" class="auth-link-btn" id="userForgotPwdBtn" data-i18n="btn_forgot_password">Forgot Password?</button>
+            </div>
+          </div>
+
+          <div id="userLoginError" class="form-error hidden"></div>
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="btn_user_login">Citizen Login</button>
+
+          <div class="auth-demo-box">
+            <span>Demo Citizen: <code>aarav@citizen.city</code> / <code>citizen123</code></span>
+            <button type="button" class="btn btn-outline btn-sm" id="fillCitizenDemoBtn">Fill Demo</button>
+          </div>
+        </form>
+
+        <!-- Admin Login -->
+        <form id="adminLoginForm" class="auth-form hidden">
+          <div class="auth-role-pill admin-pill-badge">🛡️ <span data-i18n="role_Admin">Admin</span></div>
+          <h2 style="margin-bottom:4px;font-size:1.25rem;" data-i18n="admin_login_title">Municipal Admin Login</h2>
+          <p class="muted" style="font-size:0.85rem;" data-i18n="admin_login_sub">Authorized officers sign in to open Admin Dashboard (admin.html).</p>
+
+          <div class="form-group">
+            <label for="adminLoginDept" data-i18n="lbl_admin_dept">Municipal Wing</label>
+            <select id="adminLoginDept">
+              <option value="Headquarters">Municipal Commissioner HQ</option>
+              <option value="Road & Transport Department">Road &amp; Transport Department</option>
+              <option value="Water & Pipeline Leakage Department">Water &amp; Pipeline Leakage Department</option>
+              <option value="Streetlight & Electrical Department">Streetlight &amp; Electrical Department</option>
+              <option value="Drainage & Sewage Department">Drainage &amp; Sewage Department</option>
+              <option value="Sanitation & Solid Waste Department">Sanitation &amp; Solid Waste Department</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="adminLoginEmail" data-i18n="lbl_email">Email Address</label>
+            <div class="auth-input-wrap">
+              <svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <input type="email" id="adminLoginEmail" required placeholder="e.g. admin@smartcity.gov" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="adminLoginPassword" data-i18n="lbl_password">Password</label>
+            <div class="auth-input-wrap">
+              <svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <input type="password" id="adminLoginPassword" required placeholder="••••••••" />
+              <button type="button" class="auth-pwd-toggle" data-toggle-pwd="adminLoginPassword" aria-label="Toggle password visibility">👁️</button>
+            </div>
+            <div class="auth-remember-forgot">
+              <label class="auth-remember"><input type="checkbox" id="adminRememberMe" checked /><span>Remember me</span></label>
+              <button type="button" class="auth-link-btn" id="adminForgotPwdBtn" data-i18n="btn_forgot_password">Forgot Password?</button>
+            </div>
+          </div>
+
+          <div id="adminLoginError" class="form-error hidden"></div>
+          <button type="submit" class="btn btn-secondary btn-block" data-i18n="btn_admin_login">Admin Login</button>
+
+          <div class="auth-demo-box">
+            <span>Demo Admin: <code>admin@smartcity.gov</code> / <code>admin123</code></span>
+            <button type="button" class="btn btn-outline btn-sm" id="fillAdminDemoBtn">Fill Demo</button>
+          </div>
+        </form>
+
+        <!-- Register -->
+        <form id="registerForm" class="auth-form hidden">
+          <h2 style="margin-bottom:4px;font-size:1.25rem;" data-i18n="reg_title">Create Citizen Account</h2>
+          <p class="muted" style="font-size:0.85rem;" data-i18n="reg_sub">Register to submit complaints, upload photos, and get live updates.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regName" data-i18n="lbl_fullname">Full Name</label>
+              <input type="text" id="regName" required minlength="2" placeholder="Priya Sharma" />
+            </div>
+            <div class="form-group">
+              <label for="regPhone" data-i18n="lbl_phone">Phone Number</label>
+              <input type="tel" id="regPhone" required pattern="[0-9+\-\s]{7,15}" placeholder="+91 98765 43210" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regEmail" data-i18n="lbl_email">Email Address</label>
+            <input type="email" id="regEmail" required placeholder="priya@example.com" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regWard" data-i18n="lbl_ward">Ward / Zone</label>
+              <select id="regWard" required>
+                <option value="Ward 1 - Central">Ward 1 - Central</option>
+                <option value="Ward 2 - North">Ward 2 - North</option>
+                <option value="Ward 3 - South">Ward 3 - South</option>
+                <option value="Ward 4 - East">Ward 4 - East</option>
+                <option value="Ward 5 - West">Ward 5 - West</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="regPassword" data-i18n="lbl_password">Password</label>
+              <input type="password" id="regPassword" required minlength="6" placeholder="Min 6 chars" />
+            </div>
+          </div>
+
+          <div id="registerError" class="form-error hidden"></div>
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="btn_reg_submit">Register &amp; Continue</button>
+        </form>
+
+        <!-- Forgot Password -->
+        <form id="forgotPasswordForm" class="auth-form hidden">
+          <h2 style="margin-bottom:4px;font-size:1.25rem;" data-i18n="forgot_title">Reset Your Password</h2>
+          <p class="muted" style="font-size:0.85rem;" data-i18n="forgot_sub">Verify your registered email and phone number to set a new login password.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="forgotRoleSelect" data-i18n="lbl_account_type">Account Type</label>
+              <select id="forgotRoleSelect">
+                <option value="citizen" data-i18n="role_Citizen">Citizen</option>
+                <option value="admin" data-i18n="role_Admin">Admin</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="forgotPhone" data-i18n="lbl_reg_phone">Registered Phone</label>
+              <input type="tel" id="forgotPhone" required placeholder="+91 98765 43210" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="forgotEmail" data-i18n="lbl_email">Email Address</label>
+            <input type="email" id="forgotEmail" required placeholder="e.g. aarav@citizen.city" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="forgotNewPassword" data-i18n="lbl_new_password">New Password</label>
+              <input type="password" id="forgotNewPassword" required minlength="6" placeholder="••••••" />
+            </div>
+            <div class="form-group">
+              <label for="forgotConfirmPassword" data-i18n="lbl_confirm_password">Confirm Password</label>
+              <input type="password" id="forgotConfirmPassword" required minlength="6" placeholder="••••••" />
+            </div>
+          </div>
+
+          <div id="forgotPwdError" class="form-error hidden"></div>
+          <div class="auth-btn-row">
+            <button type="button" class="btn btn-outline" id="forgotBackToLoginBtn" data-i18n="btn_back_to_login">← Back</button>
+            <button type="submit" class="btn btn-primary" style="flex:1;" data-i18n="btn_reset_password">Reset Password</button>
+          </div>
+        </form>
+
+        <div class="auth-standalone-footer">
+          <span class="muted" data-i18n="demo_notice_badge">Frontend Demo Mode</span>
+          <a href="public.html" class="auth-link-btn" style="text-decoration:none;">🌐 Open Public Portal →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer no-print">
+    <div class="footer-inner">
+      <p><strong>CivicPulse</strong> — <span data-i18n="brand_sub">Smart City Complaint Management System</span></p>
+      <p class="muted">Separate Login, User, Admin &amp; Public Portal Pages</p>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/pages/portal-shared.js"></script>
+  <script src="js/pages/auth.js"></script>
+</body>
+</html>

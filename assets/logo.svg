@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="CivicPulse Smart City Logo">
+  <defs>
+    <linearGradient id="navyDisc" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#07224d"/>
+      <stop offset="55%" stop-color="#031430"/>
+      <stop offset="100%" stop-color="#020b1d"/>
+    </linearGradient>
+    <linearGradient id="goldRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0b8"/>
+      <stop offset="28%" stop-color="#e5c158"/>
+      <stop offset="55%" stop-color="#b68627"/>
+      <stop offset="80%" stop-color="#f2d479"/>
+      <stop offset="100%" stop-color="#9e6f1c"/>
+    </linearGradient>
+    <linearGradient id="goldSignal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fae295"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#9d701e"/>
+    </linearGradient>
+    <linearGradient id="goldRoad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b48327"/>
+      <stop offset="50%" stop-color="#f5d87e"/>
+      <stop offset="100%" stop-color="#b48327"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#84cc16"/>
+      <stop offset="55%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#14532d"/>
+    </linearGradient>
+    <clipPath id="emblemClip">
+      <circle cx="64" cy="64" r="54"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer Metallic Gold Medallion -->
+  <circle cx="64" cy="64" r="61" fill="url(#goldRing)"/>
+  <circle cx="64" cy="64" r="56.5" fill="#031129"/>
+  <circle cx="64" cy="64" r="54.5" fill="url(#navyDisc)" stroke="rgba(255, 240, 184, 0.35)" stroke-width="1"/>
+
+  <g clip-path="url(#emblemClip)">
+    <!-- Subtle Side Signal Arcs -->
+    <path d="M26 56 A39 39 0 0 1 56 36" fill="none" stroke="rgba(255,255,255,0.82)" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M102 56 A39 39 0 0 0 72 36" fill="none" stroke="rgba(255,255,255,0.82)" stroke-width="1.4" stroke-linecap="round"/>
+
+    <!-- Top Golden Wi-Fi Signal -->
+    <path d="M47 26 A25 25 0 0 1 81 26" fill="none" stroke="url(#goldSignal)" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M52.5 32 A17 17 0 0 1 75.5 32" fill="none" stroke="url(#goldSignal)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M58 37.5 A9.5 9.5 0 0 1 70 37.5" fill="none" stroke="url(#goldSignal)" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="64" cy="42.5" r="2.6" fill="url(#goldSignal)"/>
+
+    <!-- Smart City White Skyline -->
+    <!-- Far Left Tower -->
+    <rect x="27" y="64" width="11" height="24" rx="1" fill="#f8fafc"/>
+    <g fill="#04193c">
+      <rect x="29.5" y="67" width="2.2" height="2.4"/><rect x="33.5" y="67" width="2.2" height="2.4"/>
+      <rect x="29.5" y="71.5" width="2.2" height="2.4"/><rect x="33.5" y="71.5" width="2.2" height="2.4"/>
+      <rect x="29.5" y="76" width="2.2" height="2.4"/><rect x="33.5" y="76" width="2.2" height="2.4"/>
+    </g>
+
+    <!-- Mid-Left Tall Tower -->
+    <path d="M40 86 V50 h10 v36 Z" fill="#ffffff"/>
+    <g fill="#04193c">
+      <rect x="42.2" y="53.5" width="2.2" height="2.6"/><rect x="45.8" y="53.5" width="2.2" height="2.6"/>
+      <rect x="42.2" y="58" width="2.2" height="2.6"/><rect x="45.8" y="58" width="2.2" height="2.6"/>
+      <rect x="42.2" y="62.5" width="2.2" height="2.6"/><rect x="45.8" y="62.5" width="2.2" height="2.6"/>
+      <rect x="42.2" y="67" width="2.2" height="2.6"/><rect x="45.8" y="67" width="2.2" height="2.6"/>
+      <rect x="42.2" y="71.5" width="2.2" height="2.6"/><rect x="45.8" y="71.5" width="2.2" height="2.6"/>
+    </g>
+
+    <!-- Lower Left Accent Tower -->
+    <rect x="52" y="58" width="6.5" height="26" fill="#e2e8f0"/>
+
+    <!-- Center Spire Tower -->
+    <path d="M60 82 V49 l4-4 4 4 v33 Z" fill="#ffffff"/>
+    <rect x="63.3" y="42.5" width="1.4" height="4" fill="#ffffff"/>
+    <g fill="#04193c">
+      <rect x="61.8" y="52" width="1.8" height="2.6"/><rect x="64.6" y="52" width="1.8" height="2.6"/>
+      <rect x="61.8" y="56.5" width="1.8" height="2.6"/><rect x="64.6" y="56.5" width="1.8" height="2.6"/>
+      <rect x="61.8" y="61" width="1.8" height="2.6"/><rect x="64.6" y="61" width="1.8" height="2.6"/>
+      <rect x="61.8" y="65.5" width="1.8" height="2.6"/><rect x="64.6" y="65.5" width="1.8" height="2.6"/>
+      <rect x="61.8" y="70" width="1.8" height="2.6"/><rect x="64.6" y="70" width="1.8" height="2.6"/>
+    </g>
+
+    <!-- Mid-Right Towers -->
+    <path d="M70 84 V55 h8 v29 Z" fill="#f8fafc"/>
+    <g fill="#04193c">
+      <rect x="72.5" y="58.5" width="3" height="2"/><rect x="72.5" y="62.5" width="3" height="2"/>
+      <rect x="72.5" y="66.5" width="3" height="2"/><rect x="72.5" y="70.5" width="3" height="2"/>
+    </g>
+
+    <path d="M80 86 V59 h10 v27 Z" fill="#ffffff"/>
+    <g fill="#04193c">
+      <rect x="82.2" y="62.5" width="2.2" height="2.5"/><rect x="85.8" y="62.5" width="2.2" height="2.5"/>
+      <rect x="82.2" y="67" width="2.2" height="2.5"/><rect x="85.8" y="67" width="2.2" height="2.5"/>
+      <rect x="82.2" y="71.5" width="2.2" height="2.5"/><rect x="85.8" y="71.5" width="2.2" height="2.5"/>
+    </g>
+
+    <rect x="92" y="68" width="9" height="20" rx="1" fill="#e2e8f0"/>
+    <g fill="#04193c">
+      <rect x="94.5" y="71" width="2" height="2.4"/><rect x="97.5" y="71" width="2" height="2.4"/>
+      <rect x="94.5" y="75.5" width="2" height="2.4"/><rect x="97.5" y="75.5" width="2" height="2.4"/>
+    </g>
+
+    <!-- Green Urban Foliage Clusters -->
+    <g fill="url(#leafGrad)">
+      <circle cx="19" cy="91" r="9.5"/>
+      <circle cx="27" cy="87" r="7.5"/>
+      <circle cx="33" cy="92" r="6.5"/>
+      <circle cx="109" cy="91" r="9.5"/>
+      <circle cx="101" cy="87" r="7.5"/>
+      <circle cx="95" cy="92" r="6.5"/>
+    </g>
+
+    <!-- Sweeping Curved Golden-Trimmed Smart Road -->
+    <path d="M18 113 Q45 96 63 81 L65 81 Q83 96 110 113 L102 122 Q79 104 64 87 Q49 104 26 122 Z" fill="url(#goldRoad)"/>
+    <path d="M24 117 Q49 99 64 83 Q79 99 104 117 L93 124 Q74 108 64 90 Q54 108 35 124 Z" fill="#031738"/>
+    <path d="M35 124 Q55 107 64 89 Q73 107 93 124 Z" fill="#051c42"/>
+
+    <!-- Crisp White Dashed Road Centerline -->
+    <path d="M64 87 Q61 103 55 120" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="5 4"/>
+    <path d="M40 118 Q54 103 62 86" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M88 118 Q74 103 66 86" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+</svg>

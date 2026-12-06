@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-maps-api-key" content="" />
+  <title>CivicPulse — Citizen User Portal</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="role-citizen">
+  <div class="app-shell">
+    <!-- ==================== CITIZEN SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top-row">
+        <div class="sidebar-brand" id="sidebarBrandBtn">
+          <div class="crest-badge" aria-hidden="true">
+            <img src="assets/logo.svg" alt="CivicPulse Logo" class="brand-logo-img" />
+          </div>
+          <div class="sidebar-brand-text">
+            <span class="sidebar-title"><span class="brand-civic">Civic</span><span class="brand-pulse">Pulse</span></span>
+            <small class="sidebar-subtitle" data-i18n="brand_sub">Smart City Complaint System</small>
+          </div>
+        </div>
+        <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" title="Collapse sidebar" aria-label="Collapse sidebar">⇄</button>
+      </div>
+
+      <div class="side-role-pill" id="sideRoleBadge">👤 Citizen Workspace</div>
+
+      <nav class="sidebar-nav" id="navLinks" aria-label="Citizen navigation">
+        <button type="button" class="side-link active" data-nav="user-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span data-i18n="nav_user_dashboard">Citizen Dashboard</span>
+        </button>
+        <button type="button" class="side-link" data-nav="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></svg>
+          <span data-i18n="nav_complaint">Submit Complaint</span>
+        </button>
+        <button type="button" class="side-link" data-nav="my-complaints">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span data-i18n="nav_my">My Complaints</span>
+        </button>
+        <button type="button" class="side-link" data-nav="track">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/><path d="M7 11l3-3 3 3 4-4"/></svg>
+          <span data-i18n="nav_track">Track Status</span>
+        </button>
+        <button type="button" class="side-link" data-nav="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg>
+          <span data-i18n="nav_profile">My Profile</span>
+        </button>
+        <button type="button" class="side-link" data-nav="notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span data-i18n="nav_notifications">Notifications</span>
+        </button>
+        <button type="button" class="side-link" data-nav="feedback">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span data-i18n="nav_feedback">Feedback</span>
+        </button>
+        <button type="button" class="side-link" data-nav="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span data-i18n="nav_overview">City Home</span>
+        </button>
+        <button type="button" class="side-link" data-nav="about">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span data-i18n="nav_about">Helpdesk &amp; About</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="public.html" class="side-link" style="text-decoration:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          <span data-i18n="nav_public_portal">Public Portal</span>
+        </a>
+        <button type="button" class="side-link" id="sideChangePwdBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span data-i18n="btn_change_password">Change Password</span>
+        </button>
+        <button type="button" class="side-link" id="sideLogoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          <span data-i18n="btn_logout">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop hidden" id="sidebarBackdrop"></div>
+
+    <!-- ==================== RIGHT WORKSPACE ==================== -->
+    <div class="workspace">
+      <div class="gov-utility-bar no-print">
+        <div class="gov-utility-inner">
+          <div class="gov-utility-left">
+            <span class="gov-service-tag">
+              <span class="gov-tricolor-bar" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span>Citizen Grievance Workspace</span>
+            </span>
+            <a href="tel:1800-233-4000" class="gov-helpdesk-link">Helpdesk: 1800-233-4000</a>
+          </div>
+          <div class="gov-utility-right">
+            <div class="a11y-controls" role="group" aria-label="Accessibility controls">
+              <button type="button" class="a11y-btn" data-a11y-font="sm">A-</button>
+              <button type="button" class="a11y-btn active" data-a11y-font="md">A</button>
+              <button type="button" class="a11y-btn" data-a11y-font="lg">A+</button>
+              <button type="button" class="a11y-btn" id="a11yContrastBtn">Contrast</button>
+              <button type="button" class="a11y-btn" data-theme-toggle title="Toggle Dark / Light Mode">🌙 Dark</button>
+            </div>
+            <span class="gov-datetime" id="liveDateTime">--</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Header Bar -->
+      <header class="topbar" id="navbar">
+        <div class="topbar-left">
+          <div class="quick-menu-wrap">
+            <button type="button" class="icon-btn menu-box-btn" id="mobileMenuBtn" aria-label="Quick Menu" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
+            </button>
+            <div class="quick-menu-dropdown hidden" id="quickMenuDropdown" role="menu">
+              <button type="button" class="qm-item" id="qmNotifBtn" role="menuitem">
+                <span>🔔</span>
+                <span data-i18n="qm_notifications">New Notifications</span>
+                <span class="qm-badge" id="qmNotifCount">0</span>
+              </button>
+              <button type="button" class="qm-item" id="qmChangePwdBtn" role="menuitem">
+                <span>🔑</span>
+                <span data-i18n="btn_change_password">Change Password</span>
+              </button>
+              <button type="button" class="qm-item" id="qmLogoutBtn" role="menuitem">
+                <span>🚪</span>
+                <span data-i18n="btn_logout">Logout</span>
+              </button>
+              <div class="qm-divider"></div>
+              <button type="button" class="qm-item" id="qmSidebarBtn" role="menuitem">
+                <span>🧭</span>
+                <span data-i18n="qm_open_sidebar">Navigation Menu</span>
+              </button>
+            </div>
+          </div>
+          <h2 class="topbar-title" id="topbarTitle" data-i18n="nav_user_dashboard">User Dashboard</h2>
+          <form class="topbar-search" id="globalSearchForm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="search" id="globalSearchInput" data-i18n-placeholder="ph_global_search" placeholder="Search complaints, ID, ward..." />
+          </form>
+        </div>
+
+        <div class="topbar-right">
+          <select id="langSwitcher" class="lang-select" aria-label="Select Language">
+            <option value="en">🌐 English</option>
+            <option value="te">🌐 తెలుగు</option>
+            <option value="hi">🌐 हिन्दी</option>
+            <option value="or">🌐 ଓଡ଼ିଆ</option>
+          </select>
+
+          <div class="notif-wrap">
+            <button type="button" class="bell-btn" id="notifBellBtn" title="New Notifications" aria-label="New Notifications">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="bell-badge" id="bellPendingCount">0</span>
+            </button>
+            <div class="notif-dropdown hidden" id="notifDropdown">
+              <div class="notif-head">
+                <strong data-i18n="notif_panel_title">New Notifications &amp; Live Updates</strong>
+                <button type="button" class="btn btn-ghost btn-sm" id="notifViewAllBtn" data-i18n="notif_view_all">View All in Tracking</button>
+              </div>
+              <div class="notif-list" id="notifList"></div>
+            </div>
+          </div>
+
+          <div class="user-pill" id="userPill">
+            <span class="user-avatar" id="userAvatar">C</span>
+            <div class="user-meta">
+              <span class="user-name" id="userNameDisplay">Citizen</span>
+              <span class="user-role" id="userRoleDisplay">Citizen</span>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="openChangePwdBtn" title="Change Password" data-i18n="btn_change_password">Change Password</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn" title="Logout" data-i18n="btn_logout">Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-container">
+        <!-- ==================== VIEW: USER DASHBOARD ==================== -->
+        <section class="view active" id="view-user-dashboard">
+          <div class="page-header row-between">
+            <div>
+              <h1 data-i18n="user_dash_title">Citizen User Dashboard</h1>
+              <p data-i18n="user_dash_sub">Track your submitted complaints, real-time municipal updates, and personal resolution metrics.</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn btn-primary" data-nav="submit" data-i18n="btn_new_complaint">+ New Complaint</button>
+              <button type="button" class="btn btn-outline" data-nav="my-complaints" data-i18n="nav_my">My Complaints</button>
+            </div>
+          </div>
+
+          <div id="userDashContent">
+            <div class="user-welcome-card" id="userWelcomeBanner"></div>
+
+            <div class="user-quick-grid" id="userQuickServicesGrid">
+              <button type="button" class="user-quick-card" data-nav="home">
+                <span class="user-qa-icon">🏠</span>
+                <strong data-i18n="nav_overview">Home</strong>
+                <small data-i18n="user_qa_home_desc">City feed, issue categories &amp; helplines</small>
+              </button>
+              <button type="button" class="user-quick-card" data-nav="submit">
+                <span class="user-qa-icon">📝</span>
+                <strong data-i18n="nav_complaint">Complaint</strong>
+                <small data-i18n="user_qa_submit_desc">Report an issue with photo &amp; GPS pin</small>
+              </button>
+              <button type="button" class="user-quick-card" data-nav="track">
+                <span class="user-qa-icon">📍</span>
+                <strong data-i18n="nav_track">Tracking</strong>
+                <small data-i18n="user_qa_track_desc">Live status map &amp; crew dispatch tracker</small>
+              </button>
+              <button type="button" class="user-quick-card" data-nav="my-complaints">
+                <span class="user-qa-icon">📋</span>
+                <strong data-i18n="nav_my">My Complaints</strong>
+                <small data-i18n="user_qa_my_desc">Review your personal complaint cards</small>
+              </button>
+              <button type="button" class="user-quick-card" data-nav="about">
+                <span class="user-qa-icon">ℹ️</span>
+                <strong data-i18n="nav_about">About</strong>
+                <small data-i18n="user_qa_about_desc">SLA workflow &amp; municipal phone numbers</small>
+              </button>
+            </div>
+
+            <div class="kpi-grid" id="userDashKpis"></div>
+
+            <div class="gamification-card" id="userGamificationCard"></div>
+
+            <div class="charts-grid">
+              <div class="panel chart-panel">
+                <h3 data-i18n="user_chart_status">My Complaint Status</h3>
+                <div id="userStatusChart" class="chart-container"></div>
+              </div>
+              <div class="panel chart-panel">
+                <h3 data-i18n="user_chart_cat">My Issues by Category</h3>
+                <div id="userCategoryChart" class="cat-progress-list"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="row-between" style="margin-bottom:14px;">
+                <h3 style="margin:0;" data-i18n="user_table_title">My Complaint Records</h3>
+              </div>
+              <div class="filter-bar">
+                <input type="search" id="userDashSearchInput" data-i18n-placeholder="ph_search_my" placeholder="Search by ID, title, or landmark..." />
+                <select id="userDashStatusFilter">
+                  <option value="All" data-i18n="opt_all_statuses">All Statuses</option>
+                  <option value="Pending" data-i18n="status_Pending">Pending</option>
+                  <option value="In Progress" data-i18n="status_In_Progress">In Progress</option>
+                  <option value="Resolved" data-i18n="status_Resolved">Resolved</option>
+                </select>
+                <select id="userDashCategoryFilter">
+                  <option value="All" data-i18n="opt_all_categories">All Categories</option>
+                  <option value="Road Damage & Potholes" data-i18n="cat_road">Road Damage &amp; Potholes</option>
+                  <option value="Drainage & Sewage" data-i18n="cat_drain">Drainage &amp; Sewage</option>
+                  <option value="Water Supply" data-i18n="cat_water">Water Supply</option>
+                  <option value="Garbage & Sanitation" data-i18n="cat_garbage">Garbage &amp; Sanitation</option>
+                  <option value="Streetlight Failure" data-i18n="cat_light">Streetlight Failure</option>
+                </select>
+              </div>
+
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="th_id">ID</th>
+                      <th data-i18n="th_issue_photo">Issue &amp; Photo</th>
+                      <th data-i18n="th_category">Category</th>
+                      <th data-i18n="th_location">Location</th>
+                      <th data-i18n="th_priority">Priority</th>
+                      <th data-i18n="th_status">Status</th>
+                      <th data-i18n="th_progress">Work Completion</th>
+                      <th data-i18n="th_reported">Reported</th>
+                      <th data-i18n="th_actions">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="userDashTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel" id="userOfficerReviewsPanel">
+              <div class="row-between" style="margin-bottom:14px;">
+                <div>
+                  <h3 style="margin:0 0 4px;" data-i18n="officer_reviews_title">Government Officer Field Reviews &amp; Progress Media</h3>
+                  <p class="muted" style="margin:0;font-size:0.86rem;" data-i18n="officer_reviews_sub">
+                    See how far work is completed with official inspection photos, field videos, and officer remarks.
+                  </p>
+                </div>
+              </div>
+              <div class="officer-reviews-grid" id="userOfficerReviewsFeed"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: CITIZEN PROFILE ==================== -->
+        <section class="view" id="view-profile">
+          <div class="page-header">
+            <div>
+              <h1 data-i18n="profile_title">Citizen Profile &amp; Preferences</h1>
+              <p>Keep your municipal ward and contact number updated for accurate complaint routing.</p>
+            </div>
+          </div>
+
+          <div class="about-grid">
+            <div class="panel panel-gold-top">
+              <h3>Personal Information</h3>
+              <form id="citizenProfileForm">
+                <div class="form-group">
+                  <label for="profName">Full Name</label>
+                  <input type="text" id="profName" required minlength="2" />
+                </div>
+                <div class="form-group">
+                  <label for="profEmail">Email Address</label>
+                  <input type="email" id="profEmail" readonly style="background:var(--surface-alt);" />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="profPhone">Phone Number</label>
+                    <input type="tel" id="profPhone" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="profWard">Primary Municipal Ward</label>
+                    <select id="profWard" required>
+                      <option value="Ward 1 - Central">Ward 1 - Central</option>
+                      <option value="Ward 2 - North">Ward 2 - North</option>
+                      <option value="Ward 3 - South">Ward 3 - South</option>
+                      <option value="Ward 4 - East">Ward 4 - East</option>
+                      <option value="Ward 5 - West">Ward 5 - West</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary" data-i18n="btn_save_profile">Save Profile</button>
+              </form>
+            </div>
+
+            <div class="panel">
+              <h3>Account Security &amp; Notifications</h3>
+              <p class="muted" style="font-size:0.88rem;">Manage your login credentials or review municipal SLA guidelines.</p>
+              <div class="hero-cta">
+                <button type="button" class="btn btn-outline" id="profileChangePwdBtn">🔑 Change Password</button>
+                <button type="button" class="btn btn-outline" data-nav="my-complaints">📋 View My Complaints</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: NOTIFICATIONS CENTER ==================== -->
+        <section class="view" id="view-notifications">
+          <div class="page-header row-between">
+            <div>
+              <h1>Notification Center</h1>
+              <p>Submission confirmations, status changes, and department updates (demo local notifications).</p>
+            </div>
+            <div class="header-actions">
+              <select id="notifFilterSelect" style="width:auto;">
+                <option value="all">All Notifications</option>
+                <option value="unread">Unread Only</option>
+              </select>
+              <button type="button" class="btn btn-primary btn-sm" id="markAllReadPageBtn">✔ Mark All Read</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="notif-center-list" id="userNotifCenterList"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: CITIZEN FEEDBACK ==================== -->
+        <section class="view" id="view-feedback">
+          <div class="page-header">
+            <div>
+              <h1>Resolution Feedback &amp; Service Ratings</h1>
+              <p>Rate resolved complaints to help evaluate municipal department performance.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="cards-grid" id="userFeedbackGrid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: HOME ==================== -->
+        <section class="view" id="view-home">
+          <div class="hero">
+            <div class="hero-content">
+              <span class="eyebrow" data-i18n="hero_eyebrow">24/7 Citizen &amp; Municipal Connect</span>
+              <h1 data-i18n="hero_title">Report Public Issues. Track Real-Time Resolution.</h1>
+              <p data-i18n="hero_desc">
+                A transparent Smart City Complaint Management System connecting citizens with local authorities
+                to quickly identify, locate, and resolve civic infrastructure problems.
+              </p>
+              <div class="hero-cta">
+                <button type="button" class="btn btn-primary btn-lg" id="heroReportBtn" data-i18n="hero_cta_report">
+                  + Report a Problem
+                </button>
+                <button type="button" class="btn btn-outline btn-lg" data-nav="track" data-i18n="hero_cta_track">
+                  Track Complaint ID
+                </button>
+              </div>
+              <div class="hero-stats" id="heroStats"></div>
+            </div>
+
+            <div class="hero-card">
+              <h3 data-i18n="cat_box_title">Supported Civic Issue Categories</h3>
+              <div class="category-grid">
+                <div class="cat-card" data-quick-cat="Road Damage & Potholes">
+                  <span class="cat-icon cat-road service-pic-ring"><img src="assets/photo-road.jpg" alt="Road & Transport" class="service-logo-img" /></span>
+                  <div>
+                    <strong data-i18n="cat_road">Road Damage &amp; Potholes</strong>
+                    <small data-i18n="cat_road_sub">Broken asphalt, sinkholes, uneven roads</small>
+                  </div>
+                </div>
+                <div class="cat-card" data-quick-cat="Drainage & Sewage">
+                  <span class="cat-icon cat-drain service-pic-ring"><img src="assets/photo-drain.jpg" alt="Drainage & Sewage" class="service-logo-img" /></span>
+                  <div>
+                    <strong data-i18n="cat_drain">Drainage &amp; Sewage</strong>
+                    <small data-i18n="cat_drain_sub">Blocked drains, overflowing manholes</small>
+                  </div>
+                </div>
+                <div class="cat-card" data-quick-cat="Water Supply">
+                  <span class="cat-icon cat-water service-pic-ring"><img src="assets/photo-water.jpg" alt="Water & Pipeline" class="service-logo-img" /></span>
+                  <div>
+                    <strong data-i18n="cat_water_title">Water Supply Issue</strong>
+                    <small data-i18n="cat_water_sub">Pipeline leaks, low pressure, no water</small>
+                  </div>
+                </div>
+                <div class="cat-card" data-quick-cat="Garbage & Sanitation">
+                  <span class="cat-icon cat-garbage service-pic-ring"><img src="assets/photo-sanitation.jpg" alt="Garbage & Sanitation" class="service-logo-img" /></span>
+                  <div>
+                    <strong data-i18n="cat_garbage">Garbage &amp; Sanitation</strong>
+                    <small data-i18n="cat_garbage_sub">Uncollected waste, illegal dumping</small>
+                  </div>
+                </div>
+                <div class="cat-card" data-quick-cat="Streetlight Failure">
+                  <span class="cat-icon cat-light service-pic-ring"><img src="assets/photo-streetlight.jpg" alt="Streetlight Failures" class="service-logo-img" /></span>
+                  <div>
+                    <strong data-i18n="cat_light_title">Streetlight Failures</strong>
+                    <small data-i18n="cat_light_sub">Non-working poles, flickering lamps</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-head">
+              <h2 data-i18n="how_title">How the System Works</h2>
+              <p data-i18n="how_sub">Four streamlined steps from reporting an issue on the street to verified resolution.</p>
+            </div>
+            <div class="steps-grid">
+              <div class="step-card">
+                <span class="step-num">01</span>
+                <h4 data-i18n="step1_title">Register &amp; Sign In</h4>
+                <p data-i18n="step1_desc">Create a citizen account in seconds or sign in to submit and monitor your reports.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">02</span>
+                <h4 data-i18n="step2_title">Snap Photo &amp; Auto-GPS</h4>
+                <p data-i18n="step2_desc">Upload issue photos and auto-detect exact GPS coordinates or drop a pin on the city map.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">03</span>
+                <h4 data-i18n="step3_title">Authority Action</h4>
+                <p data-i18n="step3_desc">Municipal admins filter, assign departments, and update status from Pending to In Progress.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">04</span>
+                <h4 data-i18n="step4_title">Real-Time Tracking &amp; Analytics</h4>
+                <p data-i18n="step4_desc">Track every status milestone by Complaint ID and review city-wide resolution analytics.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-head">
+              <h2 data-i18n="dept_directory_title">Municipal Departments &amp; Official Helplines</h2>
+              <p data-i18n="dept_directory_sub">Every complaint category is directly routed to its responsible city department with 24/7 official contact numbers.</p>
+            </div>
+            <div class="dept-directory-grid" id="homeDeptHelplines"></div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-head row-between">
+              <div>
+                <h2 data-i18n="recent_title">Recent City Complaints</h2>
+                <p data-i18n="recent_sub">Live public feed of recently reported issues and resolution status.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" data-nav="track" data-i18n="btn_search_all">Search All Complaints</button>
+            </div>
+            <div class="cards-grid" id="homeRecentFeed"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: SUBMIT COMPLAINT ==================== -->
+        <section class="view" id="view-submit">
+          <div class="page-header row-between">
+            <div>
+              <h1 data-i18n="submit_title">Submit a New Civic Complaint</h1>
+              <p data-i18n="submit_sub">Provide accurate issue details, photos, and GPS location for faster municipal response.</p>
+            </div>
+            <button type="button" class="btn btn-outline" data-nav="my-complaints" data-i18n="nav_my">My Complaints</button>
+          </div>
+
+          <form id="complaintForm" class="submit-layout">
+            <div class="panel">
+              <h3 data-i18n="submit_sec1">1. Issue Details</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="compCategory" data-i18n="lbl_category">Issue Category *</label>
+                  <select id="compCategory" required>
+                    <option value="" data-i18n="opt_select_cat">-- Select Category --</option>
+                    <option value="Road Damage & Potholes" data-i18n="cat_road">Road Damage &amp; Potholes</option>
+                    <option value="Drainage & Sewage" data-i18n="cat_drain">Drainage &amp; Sewage</option>
+                    <option value="Water Supply" data-i18n="cat_water_title">Water Supply Issue</option>
+                    <option value="Garbage & Sanitation" data-i18n="cat_garbage">Garbage &amp; Sanitation</option>
+                    <option value="Streetlight Failure" data-i18n="cat_light">Streetlight Failure</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="compPriority" data-i18n="lbl_priority">Urgency / Priority *</label>
+                  <select id="compPriority" required>
+                    <option value="Medium" data-i18n="prio_medium_desc">Medium — Needs attention</option>
+                    <option value="High" data-i18n="prio_high_desc">High — Safety / disruption hazard</option>
+                    <option value="Critical" data-i18n="prio_critical_desc">Critical — Emergency</option>
+                    <option value="Low" data-i18n="prio_low_desc">Low — Minor inconvenience</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="dept-connect-banner hidden" id="submitDeptConnectBox"></div>
+              <div class="duplicate-alert hidden" id="userDupAlert"></div>
+              <div class="smart-priority-hint hidden" id="userSmartPrioHint"></div>
+
+              <div class="form-group">
+                <label for="compTitle" data-i18n="lbl_title">Complaint Title *</label>
+                <div class="input-with-voice">
+                  <input type="text" id="compTitle" required maxlength="100"
+                    data-i18n-placeholder="ph_title"
+                    placeholder="e.g. Deep pothole near Metro Gate 2 causing traffic jam" />
+                  <button type="button" class="voice-btn" id="voiceTitleBtn" title="Speak in English / Telugu / Hindi">🎙️ Speak</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="compDesc" data-i18n="lbl_desc">Detailed Description *</label>
+                <div class="input-with-voice">
+                  <textarea id="compDesc" rows="4" required maxlength="800"
+                    data-i18n-placeholder="ph_desc"
+                    placeholder="Describe the exact problem, duration, and any hazards for commuters or residents..."></textarea>
+                  <button type="button" class="voice-btn" id="voiceDescBtn" title="Speak in English / Telugu / Hindi">🎙️ Speak</button>
+                </div>
+              </div>
+
+              <h3 data-i18n="submit_sec2">2. Upload Problem Photos (Up to 3 images)</h3>
+              <div class="upload-zone" id="uploadZone">
+                <input type="file" id="compPhotos" accept="image/*" multiple hidden />
+                <div class="upload-prompt">
+                  <span class="upload-icon">📷</span>
+                  <p><strong data-i18n="upload_click">Click to upload</strong> <span data-i18n="upload_or">or drag &amp; drop photos here</span></p>
+                  <small class="muted" data-i18n="upload_hint">PNG, JPG, WEBP supported (auto-optimized for fast upload)</small>
+                </div>
+              </div>
+              <div class="photo-autotag-banner hidden" id="userPhotoAutoTagHint"></div>
+              <div class="photo-preview-grid" id="photoPreviewGrid"></div>
+            </div>
+
+            <div class="panel">
+              <h3 data-i18n="submit_sec3">3. Location Tracking &amp; GPS Detection</h3>
+
+              <div class="gps-actions">
+                <button type="button" class="btn btn-secondary" id="detectGpsBtn" data-i18n="btn_detect_gps">
+                  📍 Detect My Current GPS Location
+                </button>
+                <span class="gps-status muted" id="gpsStatus" data-i18n="gps_not_detected">Not detected yet</span>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="compWard" data-i18n="lbl_muni_ward">Municipal Ward *</label>
+                  <select id="compWard" required>
+                    <option value="Ward 1 - Central">Ward 1 - Central</option>
+                    <option value="Ward 2 - North">Ward 2 - North</option>
+                    <option value="Ward 3 - South">Ward 3 - South</option>
+                    <option value="Ward 4 - East">Ward 4 - East</option>
+                    <option value="Ward 5 - West">Ward 5 - West</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="compLandmark" data-i18n="lbl_landmark">Street / Landmark *</label>
+                  <input type="text" id="compLandmark" required data-i18n-placeholder="ph_landmark" placeholder="e.g. MG Road, opposite City Hospital" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="compLat" data-i18n="lbl_lat">Latitude</label>
+                  <input type="text" id="compLat" readonly placeholder="-" />
+                </div>
+                <div class="form-group">
+                  <label for="compLng" data-i18n="lbl_lng">Longitude</label>
+                  <input type="text" id="compLng" readonly placeholder="-" />
+                </div>
+              </div>
+
+              <div class="map-picker-wrap">
+                <div class="gmap-search-row">
+                  <input type="search" id="gmapSearchInput" placeholder="Search street, landmark, or city on Google Maps..." />
+                  <button type="button" class="btn btn-outline btn-sm" id="gmapSearchBtn">🔍 Find on Google Map</button>
+                </div>
+
+                <div class="map-picker-header">
+                  <span data-i18n="map_picker_label">Interactive Google Map &amp; City Pin Selector</span>
+                  <div class="gmap-mode-switch">
+                    <button type="button" class="btn btn-primary btn-sm" id="submitModeGoogleBtn">📍 Google Map</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="submitModeGridBtn">🗺️ Pin Grid</button>
+                    <a id="openExternalMap" href="https://www.google.com/maps?q=19.0760,72.8777" target="_blank" rel="noopener noreferrer" data-i18n="open_maps">
+                      Open in Maps ↗
+                    </a>
+                  </div>
+                </div>
+
+                <div class="google-map-wrap submit-gmap-wrap" id="submitGoogleMapWrap">
+                  <div class="google-map-bar">
+                    <span id="submitGmapLabel">Google Maps: Mumbai Central (19.0760, 72.8777)</span>
+                    <select id="submitGmapType" class="google-map-select" aria-label="Submit Map Type">
+                      <option value="m">🗺️ Road Map</option>
+                      <option value="k">🛰️ Satellite</option>
+                      <option value="h">🌐 Hybrid</option>
+                    </select>
+                  </div>
+                  <div class="google-map-canvas hidden" id="submitGoogleMapCanvas"></div>
+                  <iframe
+                    id="submitGoogleMapIframe"
+                    title="Google Map Location Picker"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="https://maps.google.com/maps?q=19.0760,72.8777&t=m&z=15&output=embed">
+                  </iframe>
+                </div>
+
+                <div class="city-map hidden" id="submitCityMap" role="application" aria-label="City coordinate selector">
+                  <div class="map-grid-labels">
+                    <span>North Sector</span>
+                    <span>Central Hub</span>
+                    <span>South Sector</span>
+                  </div>
+                  <div class="map-pin hidden" id="submitMapPin" title="Selected Location">📍</div>
+                </div>
+              </div>
+
+              <div id="submitError" class="form-error hidden"></div>
+
+              <div class="submit-footer">
+                <button type="button" class="btn btn-ghost" data-nav="user-dashboard" data-i18n="btn_cancel">Cancel</button>
+                <button type="submit" class="btn btn-primary btn-lg" data-i18n="btn_submit_complaint">Submit Complaint</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- ==================== VIEW: MY COMPLAINTS ==================== -->
+        <section class="view" id="view-my-complaints">
+          <div class="page-header row-between">
+            <div>
+              <h1 data-i18n="my_title">My Submitted Complaints</h1>
+              <p data-i18n="my_sub">Real-time status tracking for all issues you have reported.</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-nav="submit" data-i18n="btn_new_complaint">+ New Complaint</button>
+          </div>
+
+          <div class="filter-bar">
+            <input type="search" id="mySearchInput" data-i18n-placeholder="ph_search_my" placeholder="Search by ID, title, or landmark..." />
+            <select id="myStatusFilter">
+              <option value="All" data-i18n="opt_all_statuses">All Statuses</option>
+              <option value="Pending" data-i18n="status_Pending">Pending</option>
+              <option value="In Progress" data-i18n="status_In_Progress">In Progress</option>
+              <option value="Resolved" data-i18n="status_Resolved">Resolved</option>
+            </select>
+            <select id="myCategoryFilter">
+              <option value="All" data-i18n="opt_all_categories">All Categories</option>
+              <option value="Road Damage & Potholes" data-i18n="cat_road">Road Damage &amp; Potholes</option>
+              <option value="Drainage & Sewage" data-i18n="cat_drain">Drainage &amp; Sewage</option>
+              <option value="Water Supply" data-i18n="cat_water">Water Supply</option>
+              <option value="Garbage & Sanitation" data-i18n="cat_garbage">Garbage &amp; Sanitation</option>
+              <option value="Streetlight Failure" data-i18n="cat_light">Streetlight Failure</option>
+            </select>
+          </div>
+
+          <div class="cards-grid" id="myComplaintsGrid"></div>
+        </section>
+
+        <!-- ==================== VIEW: TRACK COMPLAINT & LIVE GOOGLE MAP ==================== -->
+        <section class="view" id="view-track">
+          <div class="page-header">
+            <div>
+              <h1 data-i18n="track_title">Complaint Tracking System</h1>
+              <p data-i18n="track_sub">Enter a Complaint ID (e.g. SCC-2026-1001) or search public complaints to view real-time status.</p>
+            </div>
+          </div>
+
+          <div class="track-search-panel panel">
+            <form id="trackForm" class="track-form">
+              <input type="text" id="trackIdInput" data-i18n-placeholder="ph_track_id" placeholder="Enter Complaint ID (e.g. SCC-2026-1001) or keyword..." />
+              <button type="submit" class="btn btn-primary" data-i18n="btn_track_status">Track Status</button>
+            </form>
+            <div class="quick-ids" id="quickTrackIds"></div>
+          </div>
+
+          <div class="panel" id="liveMapPanel">
+            <div class="row-between" style="margin-bottom:12px;">
+              <div>
+                <h3 style="margin:0 0 2px;" data-i18n="live_map_title">Live Issue Location &amp; Tracking Map</h3>
+                <p class="muted" style="margin:0;font-size:0.84rem;" data-i18n="live_map_sub">
+                  Click any problem pin to inspect GPS coordinates, live field crew route, or open in Google Maps.
+                </p>
+              </div>
+              <div class="header-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="mapModeGoogleBtn" data-i18n="map_mode_google">📍 Google Maps</button>
+                <button type="button" class="btn btn-outline btn-sm" id="mapModeInteractiveBtn" data-i18n="map_mode_interactive">🗺️ Interactive Map</button>
+                <button type="button" class="btn btn-outline btn-sm" id="liveGpsWatchBtn" data-i18n="btn_my_live_gps">📡 Live My GPS</button>
+                <button type="button" class="btn btn-outline btn-sm" id="liveCrewToggleBtn" data-i18n="btn_crew_sim">🚐 Live Crew Track</button>
+              </div>
+            </div>
+
+            <div class="map-toolbar-row">
+              <div class="map-filter-pills" id="mapFilterPills">
+                <button type="button" class="map-pill active" data-map-status="All" data-i18n="opt_all_statuses">All Statuses</button>
+                <button type="button" class="map-pill" data-map-status="Pending" data-i18n="status_Pending">Pending</button>
+                <button type="button" class="map-pill" data-map-status="In Progress" data-i18n="status_In_Progress">In Progress</button>
+                <button type="button" class="map-pill" data-map-status="Resolved" data-i18n="status_Resolved">Resolved</button>
+              </div>
+              <div class="map-legend">
+                <span><i class="dot dot-pending"></i> <span data-i18n="status_Pending">Pending</span></span>
+                <span><i class="dot dot-progress"></i> <span data-i18n="status_In_Progress">In Progress</span></span>
+                <span><i class="dot dot-resolved"></i> <span data-i18n="status_Resolved">Resolved</span></span>
+                <span><i class="dot dot-you"></i> <span data-i18n="map_legend_you">Your GPS</span></span>
+                <span><i class="dot dot-crew"></i> <span data-i18n="map_legend_crew">Field Crew</span></span>
+              </div>
+            </div>
+
+            <div class="live-map-stage hidden" id="liveMapStage">
+              <div class="leaflet-map-box hidden" id="leafletMapBox"></div>
+              <div class="live-map-canvas" id="liveMapCanvas">
+                <div class="map-roads-layer" aria-hidden="true"></div>
+                <svg class="map-route-svg" id="mapRouteSvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+                <div id="liveMapPinsLayer"></div>
+                <div class="user-gps-marker hidden" id="userLiveGpsPin" title="Your Live GPS">
+                  <span class="gps-pulse"></span>
+                  <span class="gps-core"></span>
+                </div>
+                <div class="crew-marker hidden" id="liveCrewPin" title="Municipal Dispatch Crew">🚐</div>
+              </div>
+
+              <div class="map-zoom-controls">
+                <button type="button" id="mapZoomInBtn" title="Zoom In">+</button>
+                <button type="button" id="mapZoomOutBtn" title="Zoom Out">−</button>
+                <button type="button" id="mapResetBtn" title="Reset View">⌖</button>
+              </div>
+
+              <div class="map-info-card hidden" id="mapInfoCard"></div>
+            </div>
+
+            <div class="google-map-wrap" id="googleMapFrameWrap">
+              <div class="gmap-search-row gmap-track-search">
+                <input type="search" id="trackGmapQuery" placeholder="Search area, ward, landmark, or coordinates in Google Maps..." />
+                <button type="button" class="btn btn-outline btn-sm" id="trackGmapSearchBtn">🔍 Search Google Maps</button>
+                <select id="trackGmapType" class="google-map-select" aria-label="Tracking Map Type">
+                  <option value="m">🗺️ Road Map</option>
+                  <option value="k">🛰️ Satellite</option>
+                  <option value="h">🌐 Hybrid</option>
+                </select>
+              </div>
+              <div class="google-map-bar">
+                <span id="googleMapCoordsLabel">GPS: 19.0760, 72.8777</span>
+                <div class="google-map-actions">
+                  <a id="googleMapDirectionsLink" href="https://www.google.com/maps/dir/?api=1&destination=19.0760,72.8777" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                    🧭 Directions
+                  </a>
+                  <a id="googleMapExtLink" href="https://www.google.com/maps?q=19.0760,72.8777" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="open_google_maps_ext">
+                    Open in Google Maps ↗
+                  </a>
+                </div>
+              </div>
+              <div class="google-map-canvas hidden" id="trackGoogleMapCanvas"></div>
+              <iframe
+                id="googleMapIframe"
+                title="Google Map Complaint Location"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=19.0760,72.8777&t=m&z=14&output=embed">
+              </iframe>
+            </div>
+          </div>
+
+          <div id="trackResultContainer"></div>
+
+          <div class="section-block">
+            <div class="row-between">
+              <h3 data-i18n="public_dir_title">Public Complaint Directory</h3>
+              <div class="filter-bar compact">
+                <select id="publicStatusFilter">
+                  <option value="All" data-i18n="opt_all_statuses">All Statuses</option>
+                  <option value="Pending" data-i18n="status_Pending">Pending</option>
+                  <option value="In Progress" data-i18n="status_In_Progress">In Progress</option>
+                  <option value="Resolved" data-i18n="status_Resolved">Resolved</option>
+                </select>
+                <select id="publicCatFilter">
+                  <option value="All" data-i18n="opt_all_categories">All Categories</option>
+                  <option value="Road Damage & Potholes" data-i18n="cat_road">Road Damage &amp; Potholes</option>
+                  <option value="Drainage & Sewage" data-i18n="cat_drain">Drainage &amp; Sewage</option>
+                  <option value="Water Supply" data-i18n="cat_water">Water Supply</option>
+                  <option value="Garbage & Sanitation" data-i18n="cat_garbage">Garbage &amp; Sanitation</option>
+                  <option value="Streetlight Failure" data-i18n="cat_light">Streetlight Failure</option>
+                </select>
+              </div>
+            </div>
+            <div class="cards-grid" id="publicDirectoryGrid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: ABOUT ==================== -->
+        <section class="view" id="view-about">
+          <div class="page-header">
+            <div>
+              <h1 data-i18n="about_title">About CivicPulse Smart City System</h1>
+              <p data-i18n="about_sub">Bridging the gap between citizens and municipal authorities for cleaner, safer, smarter cities.</p>
+            </div>
+          </div>
+
+          <div class="about-grid">
+            <div class="panel">
+              <span class="eyebrow eyebrow-blue" data-i18n="about_mission_title">Our Mission</span>
+              <p style="font-size:1.02rem;margin-bottom:18px;" data-i18n="about_mission_desc">
+                CivicPulse empowers every resident to report public infrastructure issues in seconds with photo proof and GPS precision,
+                enabling municipal teams to prioritize, act, and resolve problems transparently.
+              </p>
+              <div class="hero-cta" style="margin-bottom:0;">
+                <button type="button" class="btn btn-primary" data-nav="submit" data-i18n="about_cta_report">Submit a Complaint</button>
+                <button type="button" class="btn btn-outline" data-nav="user-dashboard" data-i18n="nav_user_dashboard">User Dashboard</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3 data-i18n="about_sla_title">Municipal SLA &amp; Response Workflow</h3>
+              <ul class="about-list">
+                <li data-i18n="about_sla_1">Instant Ticket Generation (SCC-2026-XXXX) upon citizen submission</li>
+                <li data-i18n="about_sla_2">Automated Department Routing across Roads, Water, Drainage, Sanitation &amp; Streetlights</li>
+                <li data-i18n="about_sla_3">Real-Time Status Milestones: Pending → In Progress → Resolved</li>
+                <li data-i18n="about_sla_4">Data-Driven Analytics &amp; Ward Hotspot Reporting for city planners</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 data-i18n="dept_directory_title">Municipal Departments &amp; Official Helplines</h3>
+            <p class="muted" style="margin-bottom:16px;" data-i18n="dept_directory_sub">
+              Every complaint category is directly routed to its responsible city department with 24/7 official contact numbers.
+            </p>
+            <div class="dept-directory-grid" id="deptDirectoryGrid"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer no-print">
+        <div class="footer-inner">
+          <p><strong>CivicPulse</strong> — <span data-i18n="brand_sub">Smart City Complaint Portal</span></p>
+          <p class="muted" data-i18n="footer_sub">Connecting Citizens &amp; Local Authorities • Real-Time Issue Tracking</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: COMPLAINT DETAIL ==================== -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="badge" id="modalCompId">SCC-2026-0000</span>
+          <h2 id="modalTitle">Complaint Details</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CHANGE LOGIN PASSWORD ==================== -->
+  <div class="modal-backdrop hidden" id="changePasswordModal" role="dialog" aria-modal="true" aria-labelledby="changePwdModalTitle">
+    <div class="modal-dialog" style="max-width:480px;">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-progress" id="chgPwdUserMeta">Account</span>
+          <h2 id="changePwdModalTitle" data-i18n="chg_pwd_title">Change Login Password</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeChangePwdModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted" style="margin-bottom:14px;" data-i18n="chg_pwd_sub">Update your account password securely.</p>
+        <form id="changePasswordForm">
+          <div class="form-group">
+            <label for="chgCurrentPassword" data-i18n="lbl_current_password">Current Password</label>
+            <input type="password" id="chgCurrentPassword" required placeholder="••••••••" />
+          </div>
+          <div class="form-group">
+            <label for="chgNewPassword" data-i18n="lbl_new_password">New Password (min 6 characters)</label>
+            <input type="password" id="chgNewPassword" required minlength="6" placeholder="••••••••" />
+          </div>
+          <div class="form-group">
+            <label for="chgConfirmPassword" data-i18n="lbl_confirm_password">Confirm New Password</label>
+            <input type="password" id="chgConfirmPassword" required minlength="6" placeholder="••••••••" />
+          </div>
+          <div id="chgPwdError" class="form-error hidden"></div>
+          <div class="row-between" style="margin-top:16px;">
+            <button type="button" class="btn btn-outline" id="cancelChangePwdBtn" data-i18n="btn_cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary" data-i18n="btn_update_password">Save New Password</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/google-maps.js"></script>
+  <script src="js/pages/portal-shared.js"></script>
+  <script src="js/pages/user.js"></script>
+</body>
+</html>
