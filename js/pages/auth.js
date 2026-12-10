@@ -21,19 +21,31 @@
   }
 
   function switchAuthTab(tabName) {
-    document.querySelectorAll('.auth-tab').forEach(function (btn) {
+    document.querySelectorAll('.auth-tab, .as-role-btn').forEach(function (btn) {
       btn.classList.toggle('active', btn.dataset.authTab === tabName);
     });
 
+    var switchContainer = $('#authSwitchContainer');
+    var rolePills = $('#asRolePills');
     var userForm = $('#userLoginForm');
     var adminForm = $('#adminLoginForm');
     var regForm = $('#registerForm');
     var forgotForm = $('#forgotPasswordForm');
 
-    if (userForm) userForm.classList.toggle('hidden', tabName !== 'user-login');
-    if (adminForm) adminForm.classList.toggle('hidden', tabName !== 'admin-login');
-    if (regForm) regForm.classList.toggle('hidden', tabName !== 'register');
-    if (forgotForm) forgotForm.classList.toggle('hidden', tabName !== 'forgot-password');
+    if (switchContainer) {
+      var isSignUp = tabName === 'register';
+      switchContainer.classList.toggle('sign-up-mode', isSignUp);
+      if (rolePills) rolePills.classList.toggle('hidden', tabName === 'forgot-password');
+      if (userForm) userForm.classList.toggle('hidden', tabName !== 'user-login' && !isSignUp);
+      if (adminForm) adminForm.classList.toggle('hidden', tabName !== 'admin-login');
+      if (forgotForm) forgotForm.classList.toggle('hidden', tabName !== 'forgot-password');
+      if (regForm) regForm.classList.remove('hidden');
+    } else {
+      if (userForm) userForm.classList.toggle('hidden', tabName !== 'user-login');
+      if (adminForm) adminForm.classList.toggle('hidden', tabName !== 'admin-login');
+      if (regForm) regForm.classList.toggle('hidden', tabName !== 'register');
+      if (forgotForm) forgotForm.classList.toggle('hidden', tabName !== 'forgot-password');
+    }
 
     ['#userLoginError', '#adminLoginError', '#registerError', '#forgotPwdError'].forEach(function (id) {
       var errEl = $(id);
@@ -84,8 +96,14 @@
 
     var topUserBtn = $('#topUserTabBtn');
     var topAdminBtn = $('#topAdminTabBtn');
+    var topRegBtn = $('#topRegisterTabBtn');
+    var goSignUpBtn = $('#asGoSignUpBtn');
+    var goSignInBtn = $('#asGoSignInBtn');
     if (topUserBtn) topUserBtn.addEventListener('click', function () { switchAuthTab('user-login'); });
     if (topAdminBtn) topAdminBtn.addEventListener('click', function () { switchAuthTab('admin-login'); });
+    if (topRegBtn) topRegBtn.addEventListener('click', function () { switchAuthTab('register'); });
+    if (goSignUpBtn) goSignUpBtn.addEventListener('click', function () { switchAuthTab('register'); });
+    if (goSignInBtn) goSignInBtn.addEventListener('click', function () { switchAuthTab('user-login'); });
 
     // Check if already logged in -> add quick dashboard link
     var currentUser = CivicStore.getCurrentUser();
@@ -105,7 +123,7 @@
       }
     }
 
-    document.querySelectorAll('.auth-tab').forEach(function (btn) {
+    document.querySelectorAll('.auth-tab, .as-role-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         switchAuthTab(btn.dataset.authTab);
       });

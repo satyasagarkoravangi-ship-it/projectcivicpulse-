@@ -83,27 +83,6 @@
 
     <!-- ==================== RIGHT WORKSPACE ==================== -->
     <div class="workspace">
-      <div class="gov-utility-bar no-print">
-        <div class="gov-utility-inner">
-          <div class="gov-utility-left">
-            <span class="gov-service-tag">
-              <span class="gov-tricolor-bar" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span>Municipal Administration Operations Center</span>
-            </span>
-            <span class="gov-helpdesk-link">Frontend Admin Mode</span>
-          </div>
-          <div class="gov-utility-right">
-            <div class="a11y-controls" role="group" aria-label="Accessibility controls">
-              <button type="button" class="a11y-btn" data-a11y-font="sm">A-</button>
-              <button type="button" class="a11y-btn active" data-a11y-font="md">A</button>
-              <button type="button" class="a11y-btn" data-a11y-font="lg">A+</button>
-              <button type="button" class="a11y-btn" id="a11yContrastBtn">Contrast</button>
-              <button type="button" class="a11y-btn" data-theme-toggle title="Toggle Dark / Light Mode">🌙 Dark</button>
-            </div>
-            <span class="gov-datetime" id="liveDateTime">--</span>
-          </div>
-        </div>
-      </div>
 
       <!-- Top Header Bar -->
       <header class="topbar" id="navbar">
@@ -727,7 +706,7 @@
               <p class="muted" style="font-size:0.86rem;">Switch between Light and Dark Government theme or change text scale.</p>
               <div class="header-actions" style="margin-bottom:14px;">
                 <button type="button" class="btn btn-primary btn-sm" data-theme-toggle>🌙 Dark</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('a11yContrastBtn').click()">High Contrast</button>
+                <button type="button" class="btn btn-outline btn-sm" id="a11yContrastBtn">High Contrast</button>
               </div>
               <div class="header-actions">
                 <button type="button" class="btn btn-outline btn-sm" data-a11y-font="sm">Font: Small</button>
@@ -789,13 +768,6 @@
           </div>
         </section>
       </main>
-
-      <footer class="footer no-print">
-        <div class="footer-inner">
-          <p><strong>CivicPulse</strong> — <span data-i18n="brand_sub">Smart City Complaint Portal</span></p>
-          <p class="muted" data-i18n="footer_sub">Connecting Citizens &amp; Local Authorities • Real-Time Issue Tracking</p>
-        </div>
-      </footer>
     </div>
   </div>
 

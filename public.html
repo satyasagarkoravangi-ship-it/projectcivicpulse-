@@ -15,39 +15,7 @@
 <body class="public-portal">
   <a href="#publicMain" class="skip-link" data-i18n="skip_to_main">Skip to main content</a>
 
-  <!-- ==================== LEVEL 1: TOP GOVERNMENT UTILITY BAR ==================== -->
-  <div class="gov-utility-bar no-print">
-    <div class="gov-utility-inner">
-      <div class="gov-utility-left">
-        <span class="gov-service-tag">
-          <span class="gov-tricolor-bar" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span data-i18n="top_service_info">Smart City Civic Grievance &amp; Municipal Services Portal</span>
-        </span>
-        <a href="tel:1800-233-4000" class="gov-helpdesk-link" data-i18n="top_helpdesk">Citizen Helpdesk: 1800-233-4000</a>
-      </div>
-
-      <div class="gov-utility-right">
-        <div class="a11y-controls" role="group" aria-label="Accessibility controls">
-          <button type="button" class="a11y-btn" data-a11y-font="sm" title="Decrease font size">A-</button>
-          <button type="button" class="a11y-btn active" data-a11y-font="md" title="Default font size">A</button>
-          <button type="button" class="a11y-btn" data-a11y-font="lg" title="Increase font size">A+</button>
-          <button type="button" class="a11y-btn" id="a11yContrastBtn" title="Toggle high contrast">Contrast</button>
-          <button type="button" class="a11y-btn" data-theme-toggle title="Toggle Dark / Light Mode">🌙 Dark</button>
-        </div>
-
-        <select id="langSwitcher" class="lang-select" aria-label="Select Language">
-          <option value="en">🌐 English</option>
-          <option value="te">🌐 తెలుగు</option>
-          <option value="hi">🌐 हिन्दी</option>
-          <option value="or">🌐 ଓଡ଼ିଆ</option>
-        </select>
-
-        <span class="gov-datetime" id="liveDateTime" aria-live="off">--</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== LEVEL 2: MAIN NAVIGATION BAR ==================== -->
+  <!-- ==================== MAIN NAVIGATION BAR ==================== -->
   <header class="public-header no-print">
     <div class="public-nav-bar">
       <a class="brand-lockup" data-pub-nav="home" href="#home">
@@ -72,9 +40,17 @@
         <button type="button" class="pub-nav-btn" data-pub-nav="about" data-i18n="nav_about_us">About Us</button>
       </nav>
 
-      <div class="public-auth-actions" id="pubAuthActions">
-        <button type="button" class="btn btn-outline btn-sm" id="openUserLoginBtn" data-i18n="btn_citizen_login">Citizen Login</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="openAdminLoginBtn" data-i18n="btn_admin_login_nav">Admin Login</button>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <select id="langSwitcher" class="lang-select" aria-label="Select Language">
+          <option value="en">🌐 English</option>
+          <option value="te">🌐 తెలుగు</option>
+          <option value="hi">🌐 हिन्दी</option>
+          <option value="or">🌐 ଓଡ଼ିଆ</option>
+        </select>
+        <div class="public-auth-actions" id="pubAuthActions">
+          <button type="button" class="btn btn-outline btn-sm" id="openUserLoginBtn" data-i18n="btn_citizen_login">Citizen Login</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="openAdminLoginBtn" data-i18n="btn_admin_login_nav">Admin Login</button>
+        </div>
       </div>
     </div>
   </header>
@@ -704,13 +680,6 @@
       </div>
     </section>
   </main>
-
-  <footer class="footer no-print">
-    <div class="footer-inner">
-      <p><strong>CivicPulse</strong> — <span data-i18n="brand_sub">Smart City Complaint Management System</span></p>
-      <p class="muted">Frontend Municipal Portal Prototype • Multi-Language &amp; Accessibility Ready</p>
-    </div>
-  </footer>
 
   <!-- ==================== MODAL: LOGIN / REGISTER / FORGOT PASSWORD ==================== -->
   <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
